@@ -14,6 +14,9 @@
   <link rel="stylesheet" href="mahjong.css">
 </head>
 <body class="game-page">
+  <div class="mahjong-atmosphere" aria-hidden="true">
+    <span>中</span><span>發</span><span>白</span><span>一筒</span><span>八萬</span><span>東</span><span>九索</span><span>六筒</span>
+  </div>
   <header class="game-topbar">
     <div class="brand">🀄 麻將小聚</div>
     <div class="top-actions">
@@ -35,8 +38,9 @@
   <main class="game-main">
     <section id="lobby" class="lobby-screen">
       <div class="lobby-card">
-        <div class="lobby-kicker">MAHJONG TABLE</div>
-        <h1>選一種方式開始。</h1>
+        <div class="lobby-kicker">MAHJONG LOUNGE · 麻將小聚</div>
+        <h1>麻將小聚</h1>
+        <p class="lobby-subtitle">今晚開桌，手氣正好。</p>
         <div class="game-mode-tabs" role="tablist" aria-label="遊戲方式">
           <button id="offlineModeBtn" class="active" type="button">單機練習</button>
           <button id="onlineModeBtn" type="button">連線對戰</button>
@@ -58,7 +62,7 @@
           </label>
         </div>
         <div id="offlinePanel" class="play-panel">
-          <p>不用登入，也不連 Firebase。由本機和 AI 一起玩。</p>
+          <p>不必等人，AI 牌友隨時入席。</p>
           <button class="gold" id="offlineStartBtn" type="button">開始單機對戰</button>
         </div>
         <div id="onlinePanel" class="play-panel" hidden>
@@ -70,7 +74,7 @@
               <button id="joinBtn" type="button">加入房間</button>
             </div>
           </div>
-          <p class="online-note">連線版才會載入 Firebase，可用 Google 或訪客身份。</p>
+          <p class="online-note">邀請朋友入座，現在就開一桌。</p>
         </div>
         <p class="status-line" id="status">單機模式可以直接開始。</p>
       </div>
@@ -97,6 +101,7 @@
               <div class="center-status">練習牌局</div>
               <div class="wall-pile">牌山 <b id="wallCount">0</b></div>
             </div>
+            <div id="actionFlash" class="action-flash" aria-live="polite" aria-hidden="true"></div>
             <div id="seats" class="seats"></div>
             <div id="opponentHands" class="opponent-hands"></div>
             <div id="discards" class="discards"></div>
