@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+    match /mahjongRooms/{roomId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.players.size() <= 4;
+      allow update: if signedIn() && (isAdmin() || (resource.data.owner == request.auth.uid && request.resource.data.status != 'closed') || (resource.data.status != 'closed' && request.resource.data.status == resource.data.status));
+      allow delete: if isAdmin();
+      match /privateHands/{uid} {
+        allow read, write: if signedIn() && (isAdmin() || request.auth.uid == uid || uid.matches('ai-.*') || get(/databases/$(database)/documents/mahjongRooms/$(roomId)).data.owner == request.auth.uid);
+      }
+    }
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+  }
+}
