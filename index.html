@@ -101,11 +101,21 @@
             <div id="opponentHands" class="opponent-hands"></div>
             <div id="discards" class="discards"></div>
             <div id="melds" class="melds"></div>
+            <div id="resultOverlay" class="result-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+              <div class="result-card">
+                <div class="result-rays" aria-hidden="true">✦　✧　✦</div>
+                <small id="resultKind">本局結果</small>
+                <h2 id="resultTitle">胡牌！</h2>
+                <p id="resultDetail"></p>
+                <div id="resultTile" class="result-tile"></div>
+                <button id="resultClose" class="gold" type="button">看牌桌</button>
+              </div>
+            </div>
           </div>
           <div class="hand-area">
             <div class="hand-heading"><b>我的手牌 <em>自動整理</em></b><span id="handCount"></span></div>
-            <div id="hand" class="hand"></div>
             <div class="hand-actions">
+              <b class="action-prompt">可用操作</b>
               <button id="winBtn" class="gold" hidden>胡牌</button>
               <button id="ronBtn" class="gold" hidden>榮和</button>
               <button id="tingBtn" hidden>聽＋打出</button>
@@ -117,6 +127,7 @@
               <button id="discardBtn" class="gold" disabled>打出選中的牌</button>
               <small>點選後再點一次可打出</small>
             </div>
+            <div id="hand" class="hand"></div>
           </div>
         </div>
         <aside id="tableSide" class="table-side" hidden>
