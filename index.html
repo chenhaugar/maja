@@ -78,15 +78,20 @@
           <button class="gold" id="offlineStartBtn" type="button">開始單機對戰</button>
         </div>
         <div id="onlinePanel" class="play-panel" hidden>
-          <div class="lobby-actions">
-            <button class="gold" id="createBtn" type="button">建立連線房間</button>
-            <span class="or-label">或輸入朋友的房間碼</span>
-            <div class="join-field">
-              <input id="roomCode" maxlength="6" placeholder="6 碼房間碼">
-              <button id="joinBtn" type="button">加入房間</button>
-            </div>
+          <div class="online-actions">
+            <section class="online-action-card create-room-card">
+              <div class="online-action-heading"><span class="online-action-icon">✦</span><span><b>開一桌新的</b><small>建立房間，再把桌號分享給朋友</small></span></div>
+              <button class="gold" id="createBtn" type="button"><span>建立連線房間</span><b aria-hidden="true">↗</b></button>
+            </section>
+            <div class="online-divider"><span>或</span></div>
+            <section class="online-action-card join-room-card">
+              <div class="online-action-heading"><span class="online-action-icon">⌂</span><span><b>加入朋友的牌桌</b><small>輸入朋友分享的 6 碼桌號</small></span></div>
+              <div class="join-field">
+                <input id="roomCode" maxlength="6" placeholder="輸入 6 碼房間碼" aria-label="6 碼房間碼">
+                <button id="joinBtn" type="button">加入牌桌</button>
+              </div>
+            </section>
           </div>
-          <p class="online-note">邀請朋友入座，現在就開一桌。</p>
         </div>
         <p class="status-line" id="status">單機模式可以直接開始。</p>
       </div>
@@ -100,6 +105,7 @@
           <span class="turn-chip" id="turnLabel">等待房主開始</span>
         </div>
         <div class="table-tools">
+          <button id="tableFullscreenBtn" aria-label="全螢幕">⛶ 全螢幕</button>
           <button id="shareBtn">分享房間</button>
           <button id="settingsToggle" hidden>桌長設定</button>
           <button id="leaveBtn">離開牌桌</button>
