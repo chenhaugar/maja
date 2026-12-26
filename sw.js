@@ -1,4 +1,4 @@
-const CACHE='mahjong-pwa-v15';
+const CACHE='mahjong-pwa-v18';
 const SHELL=['./','./index.html','./admin.html','./mahjong.css','./admin.css','./mahjong.js','./admin.js','./firebase-config.js','./manifest.webmanifest','./icons/mahjong-192.png','./icons/mahjong-512.png'];
 const TILES=['m','p','s'].flatMap(s=>Array.from({length:9},(_,i)=>'./assets/tiles/'+s+(i+1)+'.png').concat('./assets/tiles/'+s+'5r.png')).concat(Array.from({length:7},(_,i)=>'./assets/tiles/z'+(i+1)+'.png'),Array.from({length:8},(_,i)=>'./assets/tiles/f'+(i+1)+'.png'),'./assets/tiles/z5-tw.png','./assets/tiles/tile-back.png');
 +self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll([...SHELL,...TILES])).then(()=>self.skipWaiting())));
