@@ -12,7 +12,7 @@ service cloud.firestore {
     match /mahjongRooms/{roomId} {
       allow read: if signedIn();
       allow create: if signedIn() && request.resource.data.players.size() <= 4;
-      allow update: if signedIn() && (isAdmin() || (resource.data.owner == request.auth.uid && request.resource.data.status != 'closed') || (resource.data.status != 'closed' && request.resource.data.status == resource.data.status));
+      allow update: if signedIn() && (isAdmin() || (resource.data.owner == request.auth.uid && request.resource.data.status != 'closed') || (resource.data.status != 'closed' && request.resource.data.status == resource.data.status) || (resource.data.status == 'playing' && request.resource.data.status == 'finished' && request.resource.data.winnerUid == request.auth.uid && request.auth.uid in resource.data.memberUids));
       allow delete: if isAdmin();
       match /privateHands/{uid} {
         allow read, write: if signedIn() && (isAdmin() || request.auth.uid == uid || uid.matches('ai-.*') || get(/databases/$(database)/documents/mahjongRooms/$(roomId)).data.owner == request.auth.uid);
