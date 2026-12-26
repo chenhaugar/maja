@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "麻將小聚｜和朋友打麻將",
+  "short_name": "麻將小聚",
+  "description": "台灣麻將、日麻四人與三人桌，和朋友一起開桌。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#10231d",
+  "theme_color": "#102b25",
+  "icons": [
+    { "src": "./icons/mahjong-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/mahjong-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
