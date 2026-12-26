@@ -41,9 +41,21 @@
         <div class="lobby-kicker">MAHJONG LOUNGE · 麻將小聚</div>
         <h1>麻將小聚</h1>
         <p class="lobby-subtitle">今晚開桌，手氣正好。</p>
-        <div class="game-mode-tabs" role="tablist" aria-label="遊戲方式">
-          <button id="offlineModeBtn" class="active" type="button">單機練習</button>
-          <button id="onlineModeBtn" type="button">連線對戰</button>
+        <div class="game-mode-tabs" role="group" aria-label="選擇遊戲方式">
+          <button id="offlineModeBtn" class="mode-card active" type="button" aria-pressed="true">
+            <span class="mode-card-head"><span class="mode-card-index">01 / SOLO</span><span class="mode-card-sigil">自</span></span>
+            <span class="mode-card-title">單機練習</span>
+            <span class="mode-card-copy">即刻開桌，AI 牌友隨時入席</span>
+            <span class="mode-card-tiles" aria-hidden="true"><i>發</i><i>五萬</i><i>中</i></span>
+            <span class="mode-card-foot"><i></i>一個人也能開局</span>
+          </button>
+          <button id="onlineModeBtn" class="mode-card" type="button" aria-pressed="false">
+            <span class="mode-card-head"><span class="mode-card-index">02 / WITH FRIENDS</span><span class="mode-card-sigil">聚</span></span>
+            <span class="mode-card-title">連線對戰</span>
+            <span class="mode-card-copy">邀請朋友，坐上同一桌</span>
+            <span class="mode-card-players" aria-hidden="true"><i>東</i><i>南</i><i>西</i><i>北</i></span>
+            <span class="mode-card-foot"><i></i>建立房間或輸入桌號</span>
+          </button>
         </div>
         <div class="lobby-controls">
           <label>玩法
